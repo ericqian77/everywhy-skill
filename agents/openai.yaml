@@ -5,7 +5,7 @@
 
 interface:
   display_name: "everywhy course"
-  short_description: "Create an interactive Disassemble (拆解) teaching course for everywhy.ai — one idea, taken apart into animated pieces and reassembled."
+  short_description: "Create an interactive everywhy.ai course: one idea, taken apart into pieces you can see and touch, then put back together."
   default_prompt: "Create an everywhy.ai course that takes apart this idea:"
 
 policy:

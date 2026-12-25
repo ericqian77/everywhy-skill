@@ -20,12 +20,13 @@ No skills mechanism — use a project rule that points here. Create `.cursor/rul
 
 ## Any other harness
 
-Read `SKILL.md` first, then `SPEC.md`; treat them as the instructions. The only executable dependency is Node for the two validators. If the harness can't run Node, a human can — say so in the delivery note rather than skipping validation.
+Read `SKILL.md` first, then `SPEC.md`; treat them as the instructions. The only executable dependency is Node for the validators; `check-render.js` also needs Playwright. If the harness can't run Node, a human can — say so in the delivery note rather than skipping validation.
 
 ## Render-acceptance ladder (SKILL.md step 7, by capability)
 
 Use the most reliable path your environment actually has, in this order — and never claim visual acceptance from a rung you didn't stand on:
 
+0. **`node scripts/check-render.js course.html --shots shots/`** (any harness with Node and Playwright): plays the whole course at 360 px and 1000 px with reduced motion on and off, reports console errors, sideways scrolling, 0 px pictures, network requests and tiny picture text, and saves screenshots. Then *look at the screenshots*: the script finds breakage, not ugliness or confusion.
 1. **Native browser tooling** (Claude Code browser pane, a Codex browser plugin, Playwright if the harness ships it): load the page, walk every stage, check console errors, test 360px width and reduced-motion.
 2. **Headless Chrome screenshots** (any harness with shell access):
    ```

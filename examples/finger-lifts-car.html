@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How can one finger lift a car? Pascal's law</title>
+<meta name="description" content="Try to lift a 10 000 N car with a 50 N push before anyone explains how. Then see why it works: a push on a trapped liquid spreads the same pressure in every direction, so a big piston gets the same push on every square centimetre. Big force = small force × (big area ÷ small area). Find the catch (your piston must travel much further), then pump a car jack in as few strokes as you can." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How can one finger lift a car? Pascal's law" />
+<meta property="og:description" content="Try to lift a 10 000 N car with a 50 N push before anyone explains how. Then see why it works: a push on a trapped liquid spreads the same pressure in every direction, so a big piston gets the same push on every square centimetre. Big force = small force × (big area ÷ small area). Find the catch (your piston must travel much further), then pump a car jack in as few strokes as you can." />
+<meta property="og:image" content="https://everywhy.ai/assets/og/finger-lifts-car.png" />
+<!-- dcf:social-meta:start -->
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How can one finger lift a car?" />
+<meta name="twitter:description" content="Try to lift a 10 000 N car with a 50 N push before anyone explains how. Then see why it works: a push on a trapped liquid spreads the same pressure everywhere, so every square centimetre of a big piston gets the same push as your finger's one. 50 N × 200 cm² = 10 000 N. Find the catch (your piston moves 200 times as far), then pump a car jack in as few strokes as possible." />
+<meta name="twitter:image" content="https://everywhy.ai/assets/og/finger-lifts-car.png" />
+<!-- dcf:social-meta:end -->
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://everywhy.ai/pages/finger-lifts-car.html" />
+<meta property="og:url" content="https://everywhy.ai/pages/finger-lifts-car.html" />
+<link rel="icon" type="image/svg+xml" href="https://everywhy.ai/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{ --bg:#F3F0EC; --card:#FFFDFA; --ink:#221C1A; --muted:#675C57; --line:rgba(34,28,26,0.13); --accent:#C92A2A; --accent-ink:#fff; --accent-soft:rgba(201,42,42,0.10); --good:#2B7A4B; --good-soft:rgba(43,122,75,0.12); --bad:#B23A2E; --bad-soft:rgba(178,58,46,0.10); --oil:#E9A23B; --oil2:#B8741A; --steel:#8D8A88; --glass:rgba(34,28,26,0.6); --car:#3B5BA9; --head:Archivo,system-ui,sans-serif; --body:"Public Sans"; --mono:"IBM Plex Mono",ui-monospace,monospace; --h-weight:800; }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161211; --card:#201B19; --ink:#F0E9E5; --muted:#B5AAA4; --line:rgba(240,233,229,0.14); --accent:#FF6B6B; --accent-ink:#2A0707; --accent-soft:rgba(255,107,107,0.14); --good:#6BCB8C; --good-soft:rgba(107,203,140,0.14); --bad:#F2846F; --bad-soft:rgba(242,132,111,0.13); --oil:#D4892A; --oil2:#F2B866; --steel:#77726F; --glass:rgba(240,233,229,0.6); --car:#7C9BE8; }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 var(--body),system-ui,sans-serif; }
+  .wrap{ max-width:780px; margin:0 auto; padding:0 18px; }
+  header.hero{ padding:80px 0 10px; }
+  .kicker{ font:700 12px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+  h1{ font:var(--h-weight,700) clamp(32px,7vw,52px)/1.08 var(--head); margin:0 0 16px; letter-spacing:-.01em; }
+  h2{ font:var(--h-weight,700) clamp(24px,5vw,32px)/1.15 var(--head); margin:0 0 8px; }
+  .lede{ font-size:19px; color:var(--muted); margin:0 0 8px; }
+  .meta{ font:600 13px/1.4 var(--mono); color:var(--muted); }
+  section.card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 22px 22px; margin:24px 0; box-shadow:0 10px 30px rgba(0,0,0,0.04); }
+  .phead{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .tick{ font:700 12px/1 var(--mono); color:var(--good); opacity:0; transition:opacity .3s; white-space:nowrap; }
+  .card.done .tick{ opacity:1; }
+  p{ margin:0 0 12px; }
+  .lead{ color:var(--muted); }
+  svg.pic{ display:block; width:100%; height:auto; background:var(--bg); border:1px solid var(--line); border-radius:14px; margin:12px 0; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+  svg.pic text{ font-family:var(--body),system-ui,sans-serif; font-weight:700; fill:var(--ink); }
+  svg .mut{ fill:var(--muted) !important; } svg .acc{ fill:var(--accent) !important; } svg .good{ fill:var(--good) !important; } svg .bad{ fill:var(--bad) !important; }
+  svg .tap{ cursor:pointer; }
+  .caption{ font-size:18px; min-height:56px; margin:6px 0 4px; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+  .count{ font:600 13px/1 var(--mono); color:var(--muted); }
+  .bar{ height:4px; background:var(--line); border-radius:4px; margin-top:12px; overflow:hidden; }
+  .bar i{ display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+  button{ font:700 15px/1.2 var(--body),sans-serif; padding:12px 18px; min-height:46px; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; touch-action:manipulation; }
+  button.btn{ background:var(--accent); color:var(--accent-ink); border-color:transparent; }
+  button.btn.alt{ background:var(--bg); color:var(--ink); border-color:var(--line); }
+  button:disabled{ opacity:.4; cursor:default; }
+  button[aria-pressed="true"]{ outline:3px solid var(--accent); outline-offset:1px; }
+  button:focus-visible, input:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  .act{ width:100%; font-size:16px; }
+  .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  .row > button{ flex:1 1 auto; }
+  .seg{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .opt{ font:600 16px/1.3 var(--body),sans-serif; padding:12px 16px; border-radius:14px; text-align:left; flex:1 1 200px; }
+  .opt.chip{ flex:0 0 auto; min-width:72px; text-align:center; }
+  .opt.right{ background:var(--good-soft); border-color:var(--good); }
+  .opt.wrong{ background:var(--bad-soft); border-color:var(--bad); }
+  .say{ font-size:16px; padding:0; margin:8px 0; min-height:4px; }
+  .say.good, .say.oops, .say.info{ padding:12px 14px; border-radius:12px; }
+  .say.good{ background:var(--good-soft); border-left:4px solid var(--good); }
+  .say.oops{ background:var(--bad-soft); border-left:4px solid var(--bad); }
+  .say.info{ background:var(--accent-soft); border-left:4px solid var(--accent); }
+  .typed{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0; font:600 17px/1.3 var(--mono); }
+  .typed input{ font:600 18px/1.2 var(--mono); width:110px; padding:10px 10px; border-radius:10px; border:2px solid var(--line); background:var(--bg); color:var(--ink); text-align:center; }
+  .typed input.ok{ border-color:var(--good); background:var(--good-soft); }
+  .typed input.no{ border-color:var(--bad); background:var(--bad-soft); }
+  .q{ font-size:18px; font-weight:600; margin:10px 0; }
+  .dots{ display:flex; gap:6px; margin:4px 0 10px; flex-wrap:wrap; }
+  .dots i{ width:12px; height:12px; border-radius:50%; background:var(--line); }
+  .dots i.on{ background:var(--accent); } .dots i.ok{ background:var(--good); }
+  .ctl{ display:flex; flex-direction:column; gap:2px; font:600 14px/1.3 var(--body),sans-serif; color:var(--muted); flex:1 1 160px; margin:6px 0; }
+  .ctl b{ font-family:var(--mono); color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--accent); height:32px; }
+  .readout{ font:500 15px/1.7 var(--mono); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:10px 0; overflow-wrap:anywhere; }
+  .readout b{ font-weight:700; }
+  .eq{ font:600 clamp(17px,4.4vw,22px)/1.55 var(--mono); text-align:center; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px; margin:12px 0; overflow-x:auto; }
+  .bins{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+  .bin{ border:2px dashed var(--line); border-radius:14px; padding:10px; min-height:96px; background:var(--bg); text-align:left; display:flex; flex-direction:column; gap:6px; align-items:flex-start; font-weight:400; }
+  .bin.ready{ border-style:solid; border-color:var(--accent); }
+  .bin > b{ font:700 15px/1.2 var(--body),sans-serif; }
+  .bin .chip{ font-size:13px; padding:4px 10px; min-height:0; border-color:var(--good); cursor:default; }
+  .tray{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; min-height:10px; }
+  .chip{ border:1.5px solid var(--line); background:var(--card); border-radius:99px; padding:8px 13px; font:600 15px/1.2 var(--body),sans-serif; min-height:40px; }
+  .chip.sel{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .recap ol{ margin:6px 0 0; padding-left:22px; } .recap li{ margin:8px 0; }
+  .hidden{ display:none !important; }
+  .reveal{ animation:fade .45s ease both; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none; } }
+  #complete{ display:none; text-align:center; font:700 15px/1.4 var(--body),sans-serif; color:var(--good); margin:10px 0 0; }
+  #complete.show{ display:block; }
+  .scroll{ overflow-x:auto; }
+  table.res{ width:100%; border-collapse:collapse; font-size:15px; margin:8px 0; }
+  table.res th, table.res td{ text-align:left; padding:6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.res th{ font:500 11px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  @media (max-width:520px){
+    body{ font-size:16px; }
+    section.card{ padding:20px 14px 18px; border-radius:14px; }
+    .caption{ font-size:17px; }
+    .bins{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .reveal{ animation:none; } .bar i{ transition:none; } }
+</style>
+<script type="application/ld+json" data-dcf-jsonld>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LearningResource",
+        "Article"
+      ],
+      "headline": "How can one finger lift a car?",
+      "description": "Try to lift a 10 000 N car with a 50 N push before anyone explains how. Then see why it works: a push on a trapped liquid spreads the same pressure everywhere, so every square centimetre of a big piston gets the same push as your finger's one. 50 N × 200 cm² = 10 000 N. Find the catch (your piston moves 200 times as far), then pump a car jack in as few strokes as possible.",
+      "image": "https://everywhy.ai/assets/og/finger-lifts-car.png",
+      "url": "https://everywhy.ai/pages/finger-lifts-car.html",
+      "inLanguage": "en",
+      "datePublished": "2026-11-22",
+      "learningResourceType": "Interactive Resource",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://everywhy.ai/#org",
+        "name": "everywhy",
+        "url": "https://everywhy.ai/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://everywhy.ai/#org",
+        "name": "everywhy",
+        "url": "https://everywhy.ai/"
+      },
+      "about": "Physics",
+      "isPartOf": [
+        {
+          "@type": "WebSite",
+          "@id": "https://everywhy.ai/#site",
+          "name": "everywhy",
+          "url": "https://everywhy.ai/"
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Ontario Grade 8 Science",
+          "url": "https://everywhy.ai/series/ontario-grade-8-science.html"
+        }
+      ],
+      "educationalLevel": [
+        "Grade 8"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "everywhy",
+          "item": "https://everywhy.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ontario Grade 8 Science",
+          "item": "https://everywhy.ai/series/ontario-grade-8-science.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How can one finger lift a car?",
+          "item": "https://everywhy.ai/pages/finger-lifts-car.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="https://everywhy.ai/" class="dz-back">← everywhy</a><style>.dz-back{position:fixed;top:var(--dz-nav-top,16px);left:16px;z-index:9999;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;color:#201D17;background:#FBF9F3;padding:7px 14px;border-radius:99px;border:1px solid rgba(32,29,23,0.12);box-shadow:0 4px 14px rgba(32,29,23,0.12);transition:transform .15s ease;}.dz-back:hover{transform:translateY(-1px);}</style>
+
+<main class="wrap">
+<header class="hero">
+    <p class="kicker">Grade 8 science · Fluids</p>
+    <h1>How can one finger lift a car?</h1>
+    <p class="lede">A garage lift can raise a car with a small push. No magic: just a trapped liquid and two pistons of different sizes.</p>
+    <p class="meta">About 12 min · push, pump and work it out</p>
+  </header>
+
+  <section class="card" id="p1" aria-labelledby="h1">
+    <div class="phead"><h2 id="h1">1 · Try it first</h2><span class="tick">✓ done</span></div>
+    <p class="lead">A tube of oil joins two pistons. Your finger pushes the small one with 50 N. The car on the big one needs 10 000 N to lift.</p>
+    <svg class="pic" id="lift" viewBox="0 0 400 270" role="img" aria-label="A hydraulic lift: a finger on a small piston, oil in a tube, and a car on a big piston"></svg>
+    <label class="ctl" for="big">Size of the big piston <b id="bigOut"></b></label>
+    <input type="range" id="big" min="1" max="300" step="1" value="20" />
+    <div class="row"><button type="button" class="btn" id="push1">Push with one finger (50 N)</button></div>
+    <div class="say info" id="say1">Pick a size for the big piston, then push. Keep trying until the car lifts.</div>
+  </section>
+
+  <section class="card" id="p2" aria-labelledby="h2">
+    <div class="phead"><h2 id="h2">2 · Why it works</h2><span class="tick">✓ done</span></div>
+    <svg class="pic" id="why" viewBox="0 0 400 260" aria-hidden="true"></svg>
+    <div id="st2"></div>
+  </section>
+
+  <section class="card" id="p3" aria-labelledby="h3">
+    <div class="phead"><h2 id="h3">3 · Pump the jack</h2><span class="tick">✓ done</span></div>
+    <p class="lead">An SUV needs 15 000 N to lift. Your hand pump pushes 200 N on a 2 cm² piston, 20 cm each pump. Lift the SUV 3 cm with as few pumps as you can.</p>
+    <svg class="pic" id="jack" viewBox="0 0 400 270" role="img" aria-label="A hydraulic jack with a pump piston, oil, and an SUV on a big piston, with a height scale"></svg>
+    <label class="ctl" for="jbig">Size of the big piston <b id="jbigOut"></b></label>
+    <input type="range" id="jbig" min="50" max="400" step="10" value="400" />
+    <div class="row"><button type="button" class="btn" id="pump">Pump once</button><button type="button" class="alt" id="reset3">Start again</button></div>
+    <div class="readout" id="read3"></div>
+    <div class="say info" id="say3">The best possible is 12 pumps. Can you find the setting that does it?</div>
+  </section>
+
+  <section class="card" id="p4" aria-labelledby="h4">
+    <div class="phead"><h2 id="h4">4 · Without the pictures</h2><span class="tick">✓ done</span></div>
+    <p class="lead">Five questions. The last one is from the lesson before.</p>
+    <div id="quiz4"></div>
+  </section>
+
+  <section class="card recap" aria-labelledby="h5">
+    <h2 id="h5">Putting it back together</h2>
+    <ol id="recap"></ol>
+    <p id="complete">✓ You finished every part of this lesson.</p>
+  </section>
+
+  <footer class="dz-end"><p>Taken apart: a push on a trapped liquid spreads the same pressure everywhere, so a bigger piston gets a bigger force, and pays for it by moving less.</p><nav><a href="https://everywhy.ai/">← Back to gallery</a><a href="https://everywhy.ai/pages/digger-or-bus-door.html">Keep going: Why does a digger use oil but a bus door uses air? →</a></nav></footer><style>.dz-end{margin:50px auto 60px;text-align:center;padding:0 16px}.dz-end p{font-size:15px;opacity:0.75;margin:0 0 14px;}.dz-end nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}.dz-end a{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;font-weight:700;text-decoration:none;color:#201D17;background:#FBF9F3;padding:9px 18px;border-radius:99px;border:1px solid rgba(32,29,23,0.12);box-shadow:0 4px 14px rgba(32,29,23,0.12);transition:transform .15s ease;}.dz-end a:hover{transform:translateY(-1px);}</style>
+</main>
+
+<script id="dz-model">
+// The content of this lesson, in one place. scripts/verify-finger-lifts-car.js runs this block
+// on its own and checks it (Ontario Science and Technology 2022, G8 C2.7: forces are transferred
+// in all directions in fluids, using Pascal's law to work out the transfer; misconceptions: the big
+// piston gets its force for free; pressure only pushes downward).
+(function () {
+  var M = {};
+  // Pressure = force ÷ area. With areas in cm², pressure is in newtons per cm² (N/cm²).
+  M.pressure = function (F, A) { return F / A; };
+  // Pascal's law: the same pressure acts on every cm² of the trapped liquid.
+  M.bigForce = function (Fsmall, Asmall, Abig) { return M.pressure(Fsmall, Asmall) * Abig; };
+  // The liquid doesn't squeeze, so the volume pushed in = the volume pushed up.
+  M.bigMove = function (dSmall, Asmall, Abig) { return dSmall * Asmall / Abig; };
+
+  // Part 1: the challenge.
+  M.P1 = { push: 50, small: 1, car: 10000, min: 1, max: 300, step: 1, start: 20 };
+  M.P1.need = M.P1.car / M.P1.push * M.P1.small;   // smallest big piston that lifts it, cm²
+
+  // Part 2 example uses the same numbers; the catch: lift the car 1 cm.
+  M.P2 = { lift: 1, big: 200 };
+  M.P2.fingerMove = M.P2.lift * M.P2.big / M.P1.small;   // cm the finger must travel
+
+  // Part 3: a garage jack. Hand pump pushes 200 N on a 2 cm² piston, 20 cm per stroke.
+  M.JACK = { push: 200, small: 2, stroke: 20, suv: 15000, lift: 3, min: 50, max: 400, step: 10, start: 400 };
+  M.jackForce = function (Abig) { return M.bigForce(M.JACK.push, M.JACK.small, Abig); };
+  M.jackLifts = function (Abig) { return M.jackForce(Abig) >= M.JACK.suv; };
+  M.perStroke = function (Abig) { return M.bigMove(M.JACK.stroke, M.JACK.small, Abig); };
+  M.pumpsNeeded = function (Abig) { return M.jackLifts(Abig) ? Math.ceil(M.JACK.lift / M.perStroke(Abig) - 1e-9) : Infinity; };
+  // The best setting: the smallest big piston (on the slider's steps) that still lifts the SUV.
+  M.bestBig = (function () { for (var a = M.JACK.min; a <= M.JACK.max; a += M.JACK.step) if (M.jackLifts(a)) return a; return null; })();
+  M.bestPumps = M.pumpsNeeded(M.bestBig);
+
+  window.DZ_MODEL = M;
+})();
+</script>
+<script>
+(function () {
+  // Small helpers shared by this lesson's parts: steppers, questions, sorting, progress.
+  var K = window.K = {};
+  var NS = 'http://www.w3.org/2000/svg';
+  K.RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  K.$ = function (id) { return document.getElementById(id); };
+  K.css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  K.el = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  K.tx = function (svg, x, y, s, size, cls, anchor) { var t = K.el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 18, 'class': cls || null }, svg); t.textContent = s; return t; };
+  K.h = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  K.clear = function (n) { while (n.firstChild) n.removeChild(n.firstChild); };
+  K.say = function (node, cls, msg) { if (typeof node === 'string') node = K.$(node); node.className = 'say' + (cls ? ' ' + cls : ''); node.textContent = msg || ''; };
+  K.fmt = function (x, d) { var s = Number(x).toFixed(d == null ? 0 : d); return s.replace(/-/g, '−'); };
+  K.ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  K.anim = function (ms, fn, done) {
+    if (K.RM || ms <= 0) { fn(1); if (done) done(); return; }
+    var t0 = performance.now();
+    (function step(now) { var t = Math.min(1, (now - t0) / ms); fn(t); if (t < 1) requestAnimationFrame(step); else if (done) done(); })(t0);
+  };
+  K.read = function (s) {
+    s = String(s).trim().replace(/[−–—]/g, '-').replace(/[,\s]/g, '').replace(/[a-zA-Z%°·/²]+$/, '');
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  };
+
+  // Everything a learner can act on registers here, so a test can play the whole page.
+  K.reg = [];
+  K.register = function (o) { K.reg.push(o); return o; };
+
+  // ---- progress: everywhy:<slug>:done holds one true/false per part ----
+  K.progress = function (slug, cards) {
+    var key = 'everywhy:' + slug + ':done', done = cards.map(function () { return false; });
+    try { var sv = JSON.parse(localStorage.getItem(key) || 'null'); if (Array.isArray(sv) && sv.length === cards.length) done = sv.map(Boolean); } catch (e) {}
+    function paint() { done.forEach(function (d, i) { var c = K.$(cards[i]); if (c) c.classList.toggle('done', d); }); var c = K.$('complete'); if (c) c.classList.toggle('show', done.every(Boolean)); }
+    paint();
+    return { mark: function (i) { done[i] = true; try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {} paint(); }, get: function () { return done.slice(); } };
+  };
+
+  // ---- stepper: one sentence per step, learner-paced. A step can ask for an action first. ----
+  // steps: [{ say, show(i), act: { label, run(done) } }]
+  K.stepper = function (root, steps, opts) {
+    opts = opts || {};
+    var i = 0, acted = {}, finished = false;
+    var cap = K.h('p', 'caption'); cap.setAttribute('aria-live', 'polite');
+    var act = K.h('button', 'btn act hidden'); act.type = 'button';
+    var nav = K.h('div', 'nav');
+    var back = K.h('button', 'alt', '← Back'); back.type = 'button';
+    var count = K.h('span', 'count');
+    var next = K.h('button', 'btn', 'Next →'); next.type = 'button'; if (opts.nextId) next.id = opts.nextId;
+    var bar = K.h('div', 'bar'), bi = K.h('i'); bar.appendChild(bi);
+    nav.appendChild(back); nav.appendChild(count); nav.appendChild(next);
+    root.appendChild(cap); root.appendChild(act); root.appendChild(nav); root.appendChild(bar);
+    var busy = false;
+    function paint() {
+      var s = steps[i];
+      cap.textContent = s.say; cap.classList.remove('reveal'); void cap.offsetWidth; cap.classList.add('reveal');
+      count.textContent = (i + 1) + ' / ' + steps.length;
+      bi.style.width = ((i + 1) / steps.length * 100) + '%';
+      back.disabled = i === 0;
+      var needs = s.act && !acted[i];
+      act.classList.toggle('hidden', !s.act); act.disabled = !needs; if (s.act) act.textContent = acted[i] ? (s.act.doneLabel || '✓ Done') : s.act.label;
+      next.disabled = needs || i === steps.length - 1;
+      if (s.show) s.show(!!acted[i]);
+      if (i === steps.length - 1 && !needs && !finished) { finished = true; if (opts.onDone) opts.onDone(); }
+    }
+    act.addEventListener('click', function () {
+      var s = steps[i]; if (!s.act || acted[i] || busy) return;
+      busy = true; act.disabled = true;
+      s.act.run(function () { busy = false; acted[i] = true; paint(); next.focus({ preventScroll: true }); });
+    });
+    next.addEventListener('click', function () { if (i < steps.length - 1 && !busy) { i++; paint(); } });
+    back.addEventListener('click', function () { if (i > 0 && !busy) { i--; paint(); } });
+    paint();
+    K.register({ el: root, isDone: function () { return finished; }, auto: function () { if (!act.classList.contains('hidden') && !act.disabled) act.click(); else if (!next.disabled) next.click(); } });
+    return { go: function (k) { i = k; paint(); }, index: function () { return i; } };
+  };
+
+  // ---- one multiple-choice question; every wrong option has its own feedback ----
+  K.choice = function (root, q, onRight) {
+    var box = K.h('div'); root.appendChild(box);
+    if (q.q) box.appendChild(K.h('p', 'q', q.q));
+    var seg = K.h('div', 'seg'); box.appendChild(seg);
+    var say = K.h('div', 'say'); say.setAttribute('aria-live', 'polite'); box.appendChild(say);
+    var right = false, tried = {};
+    q.options.forEach(function (o, k) {
+      var b = K.h('button', 'opt' + (q.chips ? ' chip' : ''), o); b.type = 'button';
+      b.addEventListener('click', function () {
+        if (right) return;
+        if (k === q.answer) {
+          right = true; b.classList.add('right');
+          [].forEach.call(seg.children, function (x) { x.disabled = x !== b; });
+          K.say(say, 'good', q.why);
+          if (onRight) onRight(tried);
+        } else { tried[k] = true; b.classList.add('wrong'); K.say(say, 'oops', q.fb[k]); }
+      });
+      seg.appendChild(b);
+    });
+    K.register({ el: box, isDone: function () { return right; }, auto: function () {
+      var w = q.options.map(function (_, k) { return k; }).filter(function (k) { return k !== q.answer && !tried[k]; })[0];
+      seg.children[w != null ? w : q.answer].click();
+    } });
+    return { el: box, isRight: function () { return right; } };
+  };
+
+  // ---- a typed number; known slips get their own feedback ----
+  // q: { q, answer, tol, unit, wrongs: [{ v, fb }], other, why }
+  K.typed = function (root, q, onRight) {
+    var box = K.h('div'); root.appendChild(box);
+    if (q.q) box.appendChild(K.h('p', 'q', q.q));
+    var row = K.h('div', 'typed');
+    var inp = K.h('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', q.label || 'Your answer');
+    var go = K.h('button', 'btn', 'Check'); go.type = 'button';
+    row.appendChild(inp); if (q.unit) row.appendChild(K.h('span', null, q.unit)); row.appendChild(go); box.appendChild(row);
+    var say = K.h('div', 'say'); say.setAttribute('aria-live', 'polite'); box.appendChild(say);
+    var right = false, triedW = {};
+    var tol = q.tol == null ? 1e-6 : q.tol;
+    function check() {
+      if (right) return;
+      var v = K.read(inp.value);
+      if (isNaN(v)) { inp.className = 'no'; K.say(say, 'oops', 'Type a number.'); return; }
+      if (Math.abs(v - q.answer) <= tol) {
+        right = true; inp.className = 'ok'; inp.disabled = true; go.disabled = true; K.say(say, 'good', q.why); if (onRight) onRight(); return;
+      }
+      inp.className = 'no';
+      var w = (q.wrongs || []).filter(function (x) { return Math.abs(v - x.v) <= (x.tol == null ? tol : x.tol); })[0];
+      K.say(say, 'oops', w ? w.fb : (q.other || 'Not quite. Try again.'));
+    }
+    go.addEventListener('click', check);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+    K.register({ el: box, isDone: function () { return right; }, auto: function () {
+      var ws = q.wrongs || [], j = 0; while (j < ws.length && triedW[j]) j++;
+      if (j < ws.length) { triedW[j] = true; inp.value = String(ws[j].v); } else inp.value = String(q.answer);
+      check();
+    } });
+    return { el: box };
+  };
+
+  // ---- a run of questions, one at a time, with progress dots ----
+  K.quiz = function (root, items, onDone) {
+    var dots = K.h('div', 'dots'); root.appendChild(dots);
+    var stage = K.h('div'); root.appendChild(stage);
+    var nextB = K.h('button', 'btn hidden', 'Next question →'); nextB.type = 'button';
+    var navRow = K.h('div', 'row'); navRow.appendChild(nextB); root.appendChild(navRow);
+    var k = 0, ok = [];
+    function paintDots() { K.clear(dots); items.forEach(function (_, j) { var d = K.h('i', ok[j] ? 'ok' : j === k ? 'on' : ''); dots.appendChild(d); }); }
+    function show() {
+      K.clear(stage); paintDots(); nextB.classList.add('hidden');
+      var it = items[k], done = function () { ok[k] = true; paintDots(); if (k < items.length - 1) nextB.classList.remove('hidden'); else if (onDone) onDone(); };
+      if (it.pre) stage.appendChild(K.h('p', 'lead', it.pre));
+      if (it.type === 'typed') K.typed(stage, it, done); else K.choice(stage, it, done);
+    }
+    nextB.addEventListener('click', function () { k++; show(); });
+    K.register({ el: navRow, isDone: function () { return nextB.classList.contains('hidden'); }, auto: function () { nextB.click(); } });
+    show();
+  };
+
+  // ---- sort: tap a card, then tap its box ----
+  // cfg: { bins: [{ id, label }], items: [{ label, bin, yes, no }] }
+  K.sort = function (root, cfg, onDone) {
+    var tray = K.h('div', 'tray'); root.appendChild(tray);
+    var bins = K.h('div', 'bins'); root.appendChild(bins);
+    var say = K.h('div', 'say'); say.setAttribute('aria-live', 'polite'); root.appendChild(say);
+    var sel = null, placed = 0, wrongTried = {}, binEls = {};
+    cfg.bins.forEach(function (b) {
+      var e = K.h('button', 'bin'); e.type = 'button'; e.appendChild(K.h('b', null, b.label)); e.dataset.bin = b.id; binEls[b.id] = e;
+      e.addEventListener('click', function () {
+        if (sel == null) { K.say(say, 'info', 'First tap a card, then tap the box it belongs in.'); return; }
+        var it = cfg.items[sel], chip = tray.querySelector('[data-k="' + sel + '"]');
+        if (it.bin === b.id) {
+          chip.remove(); var c = K.h('span', 'chip', it.label); e.appendChild(c); placed++; sel = null;
+          K.say(say, 'good', it.yes); paintBins();
+          if (placed === cfg.items.length && onDone) onDone();
+        } else { wrongTried[sel] = true; K.say(say, 'oops', it.no); }
+      });
+      bins.appendChild(e);
+    });
+    function paintBins() { [].forEach.call(bins.children, function (x) { x.classList.toggle('ready', sel != null); }); [].forEach.call(tray.children, function (c) { c.classList.toggle('sel', +c.dataset.k === sel); c.setAttribute('aria-pressed', +c.dataset.k === sel); }); }
+    cfg.items.forEach(function (it, k) {
+      var c = K.h('button', 'chip', it.label); c.type = 'button'; c.dataset.k = k;
+      c.addEventListener('click', function () { sel = sel === k ? null : k; paintBins(); if (sel != null) K.say(say, '', ''); });
+      tray.appendChild(c);
+    });
+    K.register({ el: root, isDone: function () { return placed === cfg.items.length; }, auto: function () {
+      var c = tray.firstElementChild; if (!c) return; var k = +c.dataset.k; if (sel !== k) c.click();
+      var it = cfg.items[k];
+      if (!wrongTried[k]) { var wb = cfg.bins.filter(function (b) { return b.id !== it.bin; })[0]; binEls[wb.id].click(); }
+      else binEls[it.bin].click();
+    } });
+  };
+
+  // ---- pointer drag on an SVG, in the SVG's own units ----
+  K.drag = function (svg, target, onMove, onEnd) {
+    function pt(e) { var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (e.clientX - r.left) / r.width * vb.width + vb.x, y: (e.clientY - r.top) / r.height * vb.height + vb.y }; }
+    var on = false;
+    target.addEventListener('pointerdown', function (e) { on = true; target.setPointerCapture && target.setPointerCapture(e.pointerId); onMove(pt(e), true); e.preventDefault(); });
+    target.addEventListener('pointermove', function (e) { if (on) onMove(pt(e), false); });
+    function up(e) { if (!on) return; on = false; if (onEnd) onEnd(pt(e)); }
+    target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
+  };
+})();
+</script>
+<script>
+(function () {
+  var M = window.DZ_MODEL, $ = K.$, el = K.el, tx = K.tx, css = K.css, fmt = K.fmt;
+  var P = K.progress('finger-lifts-car', ['p1', 'p2', 'p3', 'p4']);
+  function N(x) { return Math.round(x).toLocaleString('en-US').replace(/,/g, ' '); }
+
+  // ---- a hydraulic lift: small piston on the left, big piston with a car on the right ----
+  var BOT = 214, PIPE = 20;
+  function drawLift(svg, o) {
+    K.clear(svg);
+    var k = o.k || 12, ws = Math.max(12, k * Math.sqrt(o.As)), wb = Math.max(12, k * Math.sqrt(o.Ab));
+    var cxL = 46, cxR = o.cxR || 250;
+    var pl = 150 + (o.down || 0), pr = 176 - (o.rise || 0);
+    var oil = css('--oil'), wall = css('--glass');
+    // oil
+    el('rect', { x: cxL - ws / 2, y: pl, width: ws, height: BOT - pl + PIPE, fill: oil }, svg);
+    el('rect', { x: cxL - ws / 2, y: BOT, width: cxR - cxL + ws / 2, height: PIPE, fill: oil }, svg);
+    el('rect', { x: cxR - wb / 2, y: pr, width: wb, height: BOT - pr + PIPE, fill: oil }, svg);
+    // walls
+    el('path', { d: 'M' + (cxL - ws / 2) + ' 112 V' + (BOT + PIPE) + ' H' + (cxR + wb / 2) + ' V136 M' + (cxR - wb / 2) + ' 136 V' + BOT + ' H' + (cxL + ws / 2) + ' V112', fill: 'none', stroke: wall, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    // small piston, rod, and finger or pump handle
+    el('rect', { x: cxL - ws / 2, y: pl - 10, width: ws, height: 10, fill: css('--ink') }, svg);
+    el('rect', { x: cxL - 3, y: pl - 44, width: 6, height: 34, fill: css('--steel') }, svg);
+    if (o.handle) {
+      el('rect', { x: cxL - 26, y: pl - 52, width: 52, height: 10, rx: 5, fill: css('--ink') }, svg);
+    } else {
+      el('rect', { x: cxL - 11, y: pl - 90, width: 22, height: 48, rx: 11, fill: '#E9B892', stroke: '#A8724A', 'stroke-width': 1.5 }, svg);
+      el('rect', { x: cxL - 7, y: pl - 52, width: 14, height: 8, rx: 3, fill: '#F6DCCB' }, svg);
+    }
+    if (o.pushLabel) {
+      var ay = pl - (o.handle ? 58 : 96);
+      el('path', { d: 'M' + cxL + ' ' + (ay - 26) + ' V' + ay + ' m-7 -8 l7 8 l7 -8', fill: 'none', stroke: css('--accent'), 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+      tx(svg, cxL + 12, ay - 12, o.pushLabel, 18, 'acc', 'start');
+    }
+    // big piston, platform, car
+    el('rect', { x: cxR - wb / 2, y: pr - 10, width: wb, height: 10, fill: css('--ink') }, svg);
+    var pw = Math.max(150, wb + 8), py = pr - 22;
+    if (wb < 40) el('rect', { x: cxR - 4, y: py + 8, width: 8, height: 4, fill: css('--steel') }, svg);
+    el('rect', { x: cxR - pw / 2, y: py, width: pw, height: 12, rx: 3, fill: css('--steel') }, svg);
+    var cw = o.carW || 130, ch = o.carH || 22, wy = py - 11;
+    el('rect', { x: cxR - cw / 2, y: wy - ch - 6, width: cw, height: ch, rx: 7, fill: css('--car') }, svg);
+    el('path', { d: 'M' + (cxR - cw * .3) + ' ' + (wy - ch - 6) + ' L' + (cxR - cw * .18) + ' ' + (wy - ch - 24) + ' H' + (cxR + cw * .2) + ' L' + (cxR + cw * .32) + ' ' + (wy - ch - 6) + ' Z', fill: css('--car') }, svg);
+    [-.3, .3].forEach(function (f) { el('circle', { cx: cxR + f * cw, cy: wy, r: 11, fill: css('--ink') }, svg); el('circle', { cx: cxR + f * cw, cy: wy, r: 4, fill: css('--steel') }, svg); });
+    if (o.carLabel) tx(svg, cxR, wy - ch - 32, o.carLabel, 18, null);
+    if (o.upLabel) tx(svg, cxR, BOT + 15, o.upLabel, 17, o.upGood ? 'good' : 'bad');
+    tx(svg, cxL, 258, o.As + ' cm²', 17, 'mut');
+    tx(svg, cxR, 258, o.Ab + ' cm²', 17, 'mut');
+    if (o.gauge) {
+      var gx = 378, g0 = 176, cm = 12;
+      el('line', { x1: gx, y1: g0, x2: gx, y2: g0 - 3.6 * cm, stroke: wall, 'stroke-width': 2 }, svg);
+      for (var c = 0; c <= 3; c++) { el('line', { x1: gx - 6, y1: g0 - c * cm, x2: gx + 6, y2: g0 - c * cm, stroke: wall, 'stroke-width': 2 }, svg); }
+      tx(svg, gx + 1, g0 - 3.6 * cm - 8, '3 cm', 17, 'acc', 'middle');
+      el('line', { x1: gx - 14, y1: g0 - 3 * cm, x2: gx + 8, y2: g0 - 3 * cm, stroke: css('--accent'), 'stroke-width': 3 }, svg);
+      el('circle', { cx: gx, cy: g0 - Math.min(3.6, o.gauge) * cm, r: 5, fill: css('--accent') }, svg);
+    }
+  }
+
+  // ============ Part 1: the challenge ============
+  var S1 = { Ab: M.P1.start, busy: false, rise: 0, down: 0, up: null, tries: 0, lifted: false };
+  function draw1() {
+    drawLift($('lift'), { As: M.P1.small, Ab: S1.Ab, down: S1.down, rise: S1.rise, pushLabel: M.P1.push + ' N', carLabel: N(M.P1.car) + ' N',
+      upLabel: S1.up == null ? null : '↑ ' + N(S1.up) + ' N', upGood: S1.up >= M.P1.car });
+    $('bigOut').textContent = S1.Ab + ' cm²';
+  }
+  $('big').addEventListener('input', function () { if (S1.busy) return; S1.Ab = +this.value; S1.rise = 0; S1.down = 0; S1.up = null; draw1(); });
+  $('push1').addEventListener('click', function () {
+    if (S1.busy) return; S1.busy = true; S1.tries++;
+    var F = M.bigForce(M.P1.push, M.P1.small, S1.Ab), ok = F >= M.P1.car;
+    S1.up = F; S1.rise = 0;
+    K.anim(ok ? 1400 : 900, function (t) {
+      if (ok) { S1.rise = 26 * K.ease(t); S1.down = Math.min(60, 26 * S1.Ab / M.P1.small) * K.ease(t); }
+      else { S1.down = Math.sin(t * Math.PI * 6) * 1.5; }
+      draw1();
+    }, function () {
+      S1.busy = false; if (!ok) S1.down = 0; draw1();
+      if (ok) {
+        S1.lifted = true;
+        K.say('say1', 'good', 'It lifts! With a ' + S1.Ab + ' cm² piston, the oil pushed the car up with ' + N(F) + ' N, from your 50 N push. ' + (S1.Ab === M.P1.need ? 'And ' + M.P1.need + ' cm² is the smallest size that works.' : 'The smallest size that works is ' + M.P1.need + ' cm². Next: why.'));
+        P.mark(0);
+      } else {
+        K.say('say1', 'oops', 'The car didn\'t budge. The big piston pushed up with ' + N(F) + ' N, but the car needs ' + N(M.P1.car) + ' N. ' + (S1.tries >= 2 ? 'Look: ' + S1.Ab + ' cm² gave ' + N(F) + ' N. That\'s 50 N for every cm².' : 'Try a different size.'));
+      }
+    });
+  });
+  K.register({ el: $('push1'), isDone: function () { return S1.lifted; }, auto: function () {
+    if (S1.busy) return; var r = $('big'); r.value = S1.tries === 0 ? 20 : M.P1.need; r.dispatchEvent(new Event('input')); $('push1').click();
+  } });
+  draw1();
+
+  // ============ Part 2: why it works ============
+  var W = { mode: 'squares', fillN: 0, showBig: false, jets: 0, eq: false, vol: 0, volLabels: false };
+  var CELL = 15, GC = 20, GR = 10, GX = 58, GY = 50;
+  function drawWhy() {
+    var svg = $('why'); K.clear(svg);
+    if (W.mode === 'squares') {
+      // the finger's square
+      el('rect', { x: 18, y: GY, width: CELL, height: CELL, fill: css('--accent'), stroke: css('--ink'), 'stroke-width': 1.5 }, svg);
+      tx(svg, 18 + CELL / 2, GY - 12, '50 N', 17, 'acc');
+      tx(svg, 18 + CELL / 2, GY + CELL + 22, '1 cm²', 17, 'mut');
+      if (W.showBig) {
+        el('rect', { x: GX + 20, y: GY, width: GC * CELL, height: GR * CELL, fill: css('--bg'), stroke: css('--ink'), 'stroke-width': 1.5 }, svg);
+        for (var i = 0; i < GC * GR; i++) {
+          var c = i % GC, r = Math.floor(i / GC);
+          el('rect', { x: GX + 20 + c * CELL + 1, y: GY + r * CELL + 1, width: CELL - 2, height: CELL - 2, fill: i < W.fillN ? css('--accent') : css('--line') }, svg);
+        }
+        tx(svg, GX + 20 + GC * CELL / 2, GY - 12, 'big piston from above: 200 cm²', 17, 'mut');
+        tx(svg, GX + 20 + GC * CELL / 2, GY + GR * CELL + 24, W.fillN ? N(W.fillN) + ' squares × 50 N = ' + N(W.fillN * 50) + ' N' : 'each square is 1 cm²', 18, W.fillN === 200 ? 'good' : null);
+        if (W.eq) {
+          tx(svg, 200, 248, '50 N × 200 ÷ 1 = 10 000 N', 18, 'acc');
+        }
+      } else {
+        tx(svg, 200, 120, 'pressure = push ÷ area', 20, null);
+        tx(svg, 200, 152, '50 N ÷ 1 cm² = 50 N on each cm²', 18, 'acc');
+      }
+    } else if (W.mode === 'bag') {
+      var cx = 200, cy = 140;
+      // jets in 8 directions, all the same length
+      for (var a = 0; a < 8; a++) {
+        if (a === 2) continue;             // straight up is where the piston is
+        var an = a * Math.PI / 4, L0 = 62, L = L0 + 48 * W.jets;
+        var x1 = cx + Math.cos(an) * L0, y1 = cy - Math.sin(an) * L0 * .8, x2 = cx + Math.cos(an) * L, y2 = cy - Math.sin(an) * (L0 * .8 + 48 * W.jets);
+        if (W.jets > 0) el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: css('--oil'), 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+        el('circle', { cx: x1, cy: y1, r: 4, fill: css('--ink') }, svg);
+      }
+      el('ellipse', { cx: cx, cy: cy, rx: 64, ry: 52, fill: css('--oil'), stroke: css('--glass'), 'stroke-width': 3 }, svg);
+      el('rect', { x: cx - 16, y: cy - 86 + 10 * W.jets, width: 32, height: 40, fill: css('--card'), stroke: css('--glass'), 'stroke-width': 3 }, svg);
+      el('rect', { x: cx - 16, y: cy - 60 + 10 * W.jets, width: 32, height: 10, fill: css('--ink') }, svg);
+      el('path', { d: 'M' + cx + ' ' + (cy - 118 + 10 * W.jets) + ' V' + (cy - 92 + 10 * W.jets) + ' m-7 -8 l7 8 l7 -8', fill: 'none', stroke: css('--accent'), 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
+      tx(svg, cx + 14, cy - 104 + 10 * W.jets, 'push', 17, 'acc', 'start');
+      if (W.jets > .99) tx(svg, cx, 252, 'same strength in every direction', 17, 'good');
+    } else if (W.mode === 'volume') {
+      // 1 cm² × 200 cm of oil (tall and thin) = 200 cm² × 1 cm (wide and flat). 1 cm = 0.9 px.
+      var s = .9, tall = 200 * s, thin = 6, base = 230;   // 1 cm² column 200 cm tall vs 200 cm² layer 1 cm deep: same area on screen
+      var left = 1 - W.vol;
+      tx(svg, 60, 30, 'small piston', 17, 'mut');
+      el('rect', { x: 52, y: base - tall, width: thin, height: tall, fill: 'none', stroke: css('--glass'), 'stroke-width': 2, 'stroke-dasharray': '4 4' }, svg);
+      el('rect', { x: 52, y: base - tall * left, width: thin, height: tall * left, fill: css('--oil') }, svg);
+      tx(svg, 245, 150, 'big piston', 17, 'mut');
+      el('rect', { x: 150, y: base - thin, width: tall, height: thin, fill: 'none', stroke: css('--glass'), 'stroke-width': 2, 'stroke-dasharray': '4 4' }, svg);
+      el('rect', { x: 150, y: base - thin, width: tall * W.vol, height: thin, fill: css('--oil') }, svg);
+      if (W.volLabels) {
+        tx(svg, 68, 130, '200 cm', 18, 'acc', 'start');
+        tx(svg, 245, base - 18, 'rises 1 cm', 18, 'acc');
+        tx(svg, 245, 90, 'same amount of oil', 18, 'good');
+      }
+    }
+  }
+  function fillGrid(done) { K.anim(1600, function (t) { W.fillN = Math.round(200 * t); drawWhy(); }, done); }
+  K.stepper($('st2'), [
+    { say: 'Pressure is how much push lands on each square centimetre.', show: function () { W.mode = 'squares'; W.showBig = false; W.fillN = 0; W.eq = false; drawWhy(); } },
+    { say: 'Your finger pushes 50 N onto 1 cm². That is a pressure of 50 N on each cm².', show: function () { W.mode = 'squares'; W.showBig = false; drawWhy(); } },
+    { say: 'Push on a trapped liquid, and that pressure spreads equally through all of it, in every direction.', act: { label: 'Squeeze the bag', run: function (d) { K.anim(900, function (t) { W.jets = K.ease(t); drawWhy(); }, d); } },
+      show: function (acted) { W.mode = 'bag'; W.jets = acted ? 1 : 0; drawWhy(); } },
+    { say: 'So every cm² of the big piston is pushed with 50 N too.', act: { label: 'Fill the big piston', run: function (d) { W.fillN = 0; fillGrid(d); } },
+      show: function (acted) { W.mode = 'squares'; W.showBig = true; W.eq = false; W.fillN = acted ? 200 : 0; drawWhy(); } },
+    { say: '200 squares × 50 N = 10 000 N. That lifts the car.', show: function () { W.mode = 'squares'; W.showBig = true; W.fillN = 200; W.eq = false; drawWhy(); } },
+    { say: 'This is Pascal\'s law. Big force = small force × big area ÷ small area.', show: function () { W.mode = 'squares'; W.showBig = true; W.fillN = 200; W.eq = true; drawWhy(); } },
+    { say: 'Now the catch. The oil you push out of the thin cylinder has to go into the wide one.', act: { label: 'Push the small piston', run: function (d) { W.volLabels = false; K.anim(1800, function (t) { W.vol = t; drawWhy(); }, d); } },
+      show: function (acted) { W.mode = 'volume'; W.vol = acted ? 1 : 0; W.volLabels = false; drawWhy(); } },
+    { say: 'To lift the car 1 cm, your finger must push the small piston 200 cm. You trade distance for force.', show: function () { W.mode = 'volume'; W.vol = 1; W.volLabels = true; drawWhy(); } }
+  ], { nextId: 'next1', onDone: function () { P.mark(1); } });
+
+  // ============ Part 3: the jack ============
+  var J = { Ab: M.JACK.start, h: 0, pumps: 0, busy: false, stroke: 0, best: false, runs: [] };
+  function draw3() {
+    drawLift($('jack'), { As: M.JACK.small, Ab: J.Ab, k: 9, cxR: 250, down: J.stroke * 40, rise: J.h * 12, handle: true, pushLabel: '200 N',
+      carLabel: N(M.JACK.suv) + ' N', carW: 150, carH: 30, gauge: J.h,
+      upLabel: '↑ ' + N(M.jackForce(J.Ab)) + ' N', upGood: M.jackLifts(J.Ab) });
+    $('jbigOut').textContent = J.Ab + ' cm²';
+    var per = M.perStroke(J.Ab);
+    $('read3').innerHTML = 'Up-force: <b>' + N(M.jackForce(J.Ab)) + ' N</b> (needs ' + N(M.JACK.suv) + ' N)<br>Each pump lifts it: <b>' + (M.jackLifts(J.Ab) ? fmt(per, 2) + ' cm' : '0 cm') + '</b><br>Pumps: <b>' + J.pumps + '</b> · Height: <b>' + fmt(Math.min(J.h, M.JACK.lift), 2) + ' of 3 cm</b>';
+    $('jbig').disabled = J.pumps > 0;
+  }
+  $('jbig').addEventListener('input', function () { if (J.pumps) return; J.Ab = +this.value; draw3(); });
+  function reset3() { if (J.busy) return; J.h = 0; J.pumps = 0; J.stroke = 0; draw3(); }
+  $('reset3').addEventListener('click', function () { reset3(); K.say('say3', 'info', 'Pick a size, then pump. The best possible is ' + M.bestPumps + ' pumps.'); });
+  $('pump').addEventListener('click', function () {
+    if (J.busy || J.h >= M.JACK.lift) return;
+    if (!M.jackLifts(J.Ab)) {
+      J.busy = true;
+      K.anim(500, function (t) { J.stroke = Math.sin(t * Math.PI) * .08; draw3(); }, function () {
+        J.busy = false; J.stroke = 0; draw3();
+        K.say('say3', 'oops', 'The SUV won\'t budge. 200 N × ' + J.Ab + ' ÷ 2 = ' + N(M.jackForce(J.Ab)) + ' N, but it needs ' + N(M.JACK.suv) + ' N. Make the big piston bigger.');
+      });
+      return;
+    }
+    J.busy = true; J.pumps++;
+    var h0 = J.h, per = M.perStroke(J.Ab);
+    K.anim(K.RM ? 0 : 420, function (t) { J.stroke = Math.sin(t * Math.PI); J.h = h0 + per * Math.min(1, t * 2); draw3(); }, function () {
+      J.stroke = 0; J.h = h0 + per; J.busy = false; draw3();
+      if (J.h >= M.JACK.lift - 1e-9) {
+        J.runs.push({ Ab: J.Ab, pumps: J.pumps });
+        if (J.pumps <= M.bestPumps) {
+          J.best = true;
+          K.say('say3', 'good', J.pumps + ' pumps: the best possible! ' + J.Ab + ' cm² is the smallest piston that can still hold the SUV, so each pump lifts it the most.');
+          P.mark(2);
+        } else K.say('say3', 'info', 'Lifted in ' + J.pumps + ' pumps. Can you do it in fewer? A smaller big piston lifts more per pump, as long as it is still strong enough. Press Start again.');
+      } else K.say('say3', '', '');
+    });
+  });
+  var AP = 0;
+  K.register({ el: $('pump'), isDone: function () { return J.best; }, auto: function () {
+    if (J.busy) return;
+    var r = $('jbig');
+    function set(v) { if (J.pumps === 0 && J.Ab !== v) { r.value = v; r.dispatchEvent(new Event('input')); } }
+    if (AP === 0) { set(100); $('pump').click(); AP = 1; return; }
+    if (J.h >= M.JACK.lift - 1e-9) { $('reset3').click(); AP = 2; return; }
+    set(AP === 1 ? 400 : M.bestBig); $('pump').click();
+  } });
+  draw3();
+
+  // ============ Part 4: recall ============
+  K.quiz($('quiz4'), [
+    { type: 'typed', q: 'You push a 2 cm² piston with 30 N. The big piston is 40 cm². How hard does the big piston push?', answer: 600, unit: 'N',
+      wrongs: [{ v: 30, fb: 'The pressure is the same on both pistons, not the force. The big piston has more cm², so it gets more force.' },
+               { v: 1.5, fb: 'You divided the wrong way. The big piston is 40 ÷ 2 = 20 times bigger, so its force is 20 times bigger.' },
+               { v: 1200, fb: 'Close: you did 30 × 40. But the 30 N was spread over 2 cm², so it\'s only 15 N per cm². 15 × 40 = ?' },
+               { v: 60, fb: 'That\'s 30 × 2. First find the pressure: 30 ÷ 2 = 15 N on each cm². Then the big piston has 40 cm².' }],
+      why: 'Right: 30 ÷ 2 = 15 N on each cm², and 15 × 40 = 600 N.' },
+    { q: 'You push the cork into a full, sealed bottle of water. Where does the extra pressure go?',
+      options: ['Only straight down, the way you pushed', 'Everywhere in the water, equally in every direction', 'Only to the bottom of the bottle'],
+      answer: 1,
+      fb: ['Liquids don\'t keep the direction of your push. Remember the bag: it squirted equally in every direction.', null, 'It reaches the bottom, but also the sides and even the top. Pressure in a trapped liquid goes everywhere.'],
+      why: 'Right. That\'s why a bottle can burst at the side when you push on its top.' },
+    { type: 'typed', q: 'A 50 N push lifts a 5 000 N load. How many times bigger is the big piston\'s area than the small one\'s?', answer: 100, unit: 'times',
+      wrongs: [{ v: 4950, fb: 'Areas compare by dividing, not subtracting. 5 000 ÷ 50 = ?' }, { v: 0.01, fb: 'Flip it: the big piston is the bigger one. 5 000 ÷ 50 = ?' }],
+      why: 'Right: the force is 100 times bigger, so the area is 100 times bigger.' },
+    { q: 'A big piston pushes 20 times harder than your push. To lift the car 1 cm, the small piston must move…',
+      options: ['1 cm, the same', '1/20 of a cm', '20 cm'],
+      answer: 2,
+      fb: ['The oil you push out has to fill the wide cylinder, which takes 20 times more oil per cm.', 'That\'s the wrong way round. The small piston moves further, not less.'],
+      why: 'Right. 20 times the force, but 20 times the distance. No free lunch.' },
+    { pre: 'From the lesson before:', q: 'Why do car lifts use oil and not air?',
+      options: ['Oil hardly squeezes, so the push arrives straight away and the car stays still', 'Oil is lighter than air', 'Air would make the car rise too fast'],
+      answer: 0,
+      fb: [null, 'Oil is much heavier than air. The reason is squeezing: air squishes, oil hardly does.', 'Speed isn\'t the issue. With air, the car would sag and bounce because air squishes.'],
+      why: 'Right: a liquid is almost incompressible.' }
+  ], function () { P.mark(3); });
+
+  [
+    'Pressure is push ÷ area: how much push lands on each cm².',
+    'Push on a trapped liquid and the same pressure spreads through all of it, in every direction.',
+    'Pascal\'s law: big force = small force × big area ÷ small area. 50 N on 1 cm² gives 10 000 N on 200 cm².',
+    'Nothing is free: the small piston moves as many times further as the force is bigger. That\'s why jacks pump.'
+  ].forEach(function (s) { $('recap').appendChild(K.h('li', null, s)); });
+
+  window.__lesson = { M: M, S1: S1, W: W, J: J, draw1: draw1, drawWhy: drawWhy, draw3: draw3, P: P };
+})();
+</script>
+</body>
+</html>

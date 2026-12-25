@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "slug": "finger-lifts-car",
+  "topic": "finger-lifts-car",
+  "title": "How can one finger lift a car?",
+  "summary": "Try to lift a 10 000 N car with a 50 N push before anyone explains how. Then see why it works: a push on a trapped liquid spreads the same pressure everywhere, so every square centimetre of a big piston gets the same push as your finger's one. 50 N × 200 cm² = 10 000 N. Find the catch (your piston moves 200 times as far), then pump a car jack in as few strokes as possible.",
+  "tag": "physics",
+  "level": "general",
+  "lang": "en",
+  "accent": "#C92A2A",
+  "author": "ericqian77",
+  "license": "CC BY-SA 4.0",
+  "prerequisites": null,
+  "age_range": null,
+  "grades": [
+    8
+  ],
+  "concepts": [
+    "science.fluid.pascal"
+  ],
+  "duration": "12 min",
+  "guess": null,
+  "requested_by": null
+}

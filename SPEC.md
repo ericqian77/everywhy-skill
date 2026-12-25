@@ -1,6 +1,9 @@
-# 拆解课程格式 · Disassemble Course Format (DCF)
+# everywhy 课程格式 · everywhy Course Format (DCF)
 
-`format_version: 1` · 2026-07-06
+`format_version: 1` · 2026-07-06 · 最近修订 2026-12-25（v1.1，只加可选字段）
+
+（「DCF」是历史名称，原意 Disassemble Course Format，2026-10-25 品牌统一为 everywhy 后保留缩写不改，免得旧工具失效。）
+("DCF" is the historical name, from Disassemble Course Format; the brand is now just everywhy, and the abbreviation is kept so existing tools keep working.)
 
 本规范与仓库解耦：不引用任何本仓库内部路径，任何 agent harness（Claude Code / Codex / Cursor / 人类）只读本文件即可判断一份课程是否合格。中英双语，两版本内容等价，遇到分歧以**英文版**为准（2026-07-11 语言策略修订，此前为中文版为准）。
 
@@ -8,7 +11,7 @@ This spec is decoupled from any single repository — it references no internal 
 
 ---
 
-## 一、什么是一篇好的「拆解」/ What makes a good "Disassemble" course
+## 一、什么是一篇好的 everywhy 课程 / What makes a good everywhy course
 
 一篇 = 一个道理。三段式检验标准：
 A course = one idea. Three-part test:
@@ -19,6 +22,8 @@ A course = one idea. Three-part test:
    Break the idea into visual components that actually animate — not static illustration.
 3. **拼回去的时刻 / The reassembly moment** —— 结尾有一个"啊哈"：零件重新组合，道理自己浮现。这是全篇的目的地，设计时应先定这个时刻，再倒推前面怎么拆。
    An "aha" at the end: the pieces recombine and the idea emerges on its own. Design this moment first, then work backward.
+4. **大白话，慢节奏 / Plain words, slow pace** —— 连没学过的大人也能一遍看懂：一屏只讲一个点，句子短，先给具体的例子再给名词，学生可以自己控制节奏。平台的上线线是质量评分表（skill 里的 `references/review-scorecard.md`）9/10 分。
+   An adult who never learned the topic should follow it on the first pass: one point per screen, short sentences, a concrete example before any term, and the learner sets the pace. The bar for going live is 9/10 on the review scorecard (`references/review-scorecard.md` in the skill).
 
 驱动方式：滚动驱动（scroll-driven sticky stage，适合有步骤感的证明，读者控制节奏）或时间驱动（适合连续变化的量，如扫过/生长/波动）。不确定时选滚动驱动。
 
@@ -67,9 +72,22 @@ A submission consists of exactly two artifacts:
   "author": "ericqian77",
   "license": "CC BY-SA 4.0",
   "prerequisites": null,
-  "age_range": null
+  "age_range": null,
+  "grades": null,
+  "concepts": null,
+  "duration": "5 min",
+  "guess": {
+    "q": "一块铁放进水里会沉。把同一块铁捏成碗，再放进水里，它会……",
+    "options": ["还是沉下去", "浮起来"],
+    "answer": 1,
+    "why": "碗能推开多得多的水。推开的水够重，就把它托住了。"
+  },
+  "requested_by": null
 }
 ```
+
+`grades` 之后的字段都是 v1.1（2026-12-25）新增的可选字段，旧课程不写也照样合格。
+Every field from `grades` on was added in v1.1 (2026-12-25) and is optional; older courses stay valid without them.
 
 字段说明 / Field notes：
 
@@ -87,6 +105,11 @@ A submission consists of exactly two artifacts:
 | `license` | 是 | 内容许可。平台默认 **CC BY-SA 4.0**（署名+相同方式共享）——提交即视为按此许可授权展示，除非另有书面约定。 |
 | `prerequisites` | 否 | 前置知识，字符串或字符串数组，无则填 `null`。 |
 | `age_range` | 否 | 建议适用年龄区间，如 `"10-14"`，无则填 `null`。 |
+| `grades` | 否 | 适用年级，整数数组（如 `[4]`、`[7, 8]`）。写了才会出现在首页和课程库的按年级入口里。 |
+| `concepts` | 否 | 这篇讲的大纲概念 id 数组（如 `["math.fraction.equivalent"]`），由平台的概念库维护。不知道就填 `null`，审核时平台会帮你对上；对上了这篇就会进对应的年级系列页。 |
+| `duration` | 否 | 预计互动时长，用课程自己的语言写，如 `"5 min"`、`"5 分钟"`。 |
+| `guess` | 否 | 首页「先猜一猜」用的一道题：`{ q, options, answer, why }`。`options` 2 到 4 个短选项，`answer` 是正确选项的序号（从 0 开始），`why` 是一句大白话的理由。用课程自己的语言写，答案要和课程内容一致。 |
+| `requested_by` | 否 | 如果这篇是回答「想要的课」清单里某个人提的问题，写那条问题的编号（如 `"Q-12"`），上线后会给提问的人署名致谢。 |
 
 ---
 
@@ -129,6 +152,9 @@ Content displayed on this platform defaults to **CC BY-SA 4.0**. Submitting cont
 ---
 
 ## 变更记录 / Changelog
+
+- **v1.1**（2026-12-25）：品牌统一为 everywhy（DCF 缩写保留）；`course.json` 新增可选字段 `grades`、`concepts`、`duration`、`guess`、`requested_by`，和主站课程清单对齐；「好课程」标准加第 4 条「大白话，慢节奏」并给出 9/10 上线线。只加不改，`format_version` 仍是 `1`。
+  v1.1 (2026-12-25): brand is everywhy (DCF kept); optional `grades`, `concepts`, `duration`, `guess`, `requested_by`; fourth criterion "plain words, slow pace" with the 9/10 bar. Additive only; `format_version` stays `1`.
 
 - **v1**（2026-07-06）：首个版本，从单一仓库的 `authoring.md` + `validate-content.js` 抽取、解耦、版本化。
 - **v1 清单补充**（2026-07-07）：检查清单新增「每个视觉组件在真实渲染中亲眼确认」条目——来自首轮外部实测：一处数据正确但因 CSS `display` 缺失渲染为 0×0 的比例条，任何自动校验都无法发现，只有看渲染结果才能发现。schema 无变化，版本号不变。
